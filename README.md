@@ -51,6 +51,10 @@ origin(s), and these Supabase S3 settings:
 - `SUPABASE_S3_ACCESS_KEY_ID`
 - `SUPABASE_S3_SECRET_ACCESS_KEY`
 
+City autocomplete and map reverse-geocoding requests are proxied through the
+API to Photon. The API uses `https://photon.komoot.io` by default; set
+`PHOTON_API_URL` to the base URL of a self-hosted Photon instance if needed.
+
 Create the access key pair under Supabase **Storage → S3 Access Keys** and set
 the values as backend environment variables in Render. Do not use the separate
 Supabase **URL Signing Keys** for S3 access, and never commit or share the
