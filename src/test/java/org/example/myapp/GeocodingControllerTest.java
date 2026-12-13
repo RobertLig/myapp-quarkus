@@ -78,6 +78,7 @@ class GeocodingControllerTest {
                 .get("/geocoding")
                 .then()
                 .statusCode(502)
-                .body("error", equalTo("Location provider is unavailable."));
+                .body("error", equalTo(
+                        "Location provider is unavailable; check PHOTON_API_URL and backend outbound connectivity."));
     }
 }

@@ -11,6 +11,7 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 import org.example.myapp.client.PhotonClient;
+import org.jboss.logging.Logger;
 
 import java.util.Map;
 import java.util.Set;
@@ -18,6 +19,7 @@ import java.util.function.Supplier;
 
 @Path("/geocoding")
 public class GeocodingController {
+    private static final Logger LOG = Logger.getLogger(GeocodingController.class);
     private static final int MAX_QUERY_LENGTH = 120;
     private static final Set<String> LANGUAGES = Set.of("de", "en", "fr");
 
@@ -54,9 +56,11 @@ public class GeocodingController {
         try {
             return Response.ok(request.get()).build();
         } catch (ProcessingException | WebApplicationException failure) {
+            LOG.warn("Photon geocoding request failed", failure);
             return Response.status(Response.Status.BAD_GATEWAY)
                     .type(MediaType.APPLICATION_JSON_TYPE)
-                    .entity(Map.of("error", "Location provider is unavailable."))
+                    .entity(Map.of("error",
+                            "Location provider is unavailable; check PHOTON_API_URL and backend outbound connectivity."))
                     .build();
         }
     }
